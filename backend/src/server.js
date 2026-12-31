@@ -1,0 +1,14 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const { initSchema } = require('./db');
+const routes = require('./routes/apiRoutes');
+const { errorHandler } = require('./middleware/errorMiddleware');
+const app = express();
+const PORT = process.env.PORT || 4000;
+app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(express.json({ limit: '3mb' }));
+app.get('/api/health', (req, res) => res.json({ success: true, status: 'ok' }));
+app.use('/api', routes);
+app.use(errorHandler);
+initSchema().then(() => app.listen(PORT, () => console.log(`SmartInventory API berjalan di http://localhost:${PORT}`))).catch((err) => { console.error(err); process.exit(1); });

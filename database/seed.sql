@@ -1,0 +1,1 @@
+-- Seed awal dikelola oleh backend/src/db/seed.js (npm run seed)

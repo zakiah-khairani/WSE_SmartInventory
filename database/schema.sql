@@ -1,0 +1,1 @@
+-- Skema SQLite dikelola oleh backend/src/db/index.js
